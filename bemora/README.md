@@ -7,7 +7,7 @@
 [![version](https://img.shields.io/badge/version-1.0.0--alpha.13-6366f1?style=for-the-badge)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge)](LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D18-10b981?style=for-the-badge)](package.json)
-[![CI](https://img.shields.io/badge/CI-passing-22c55e?style=for-the-badge)](.github/workflows/ci.yml)
+[![CI](https://github.com/Demon-radio/Bemora.lol/actions/workflows/ci.yml/badge.svg)](https://github.com/Demon-radio/Bemora.lol/actions/workflows/ci.yml)
 [![upstream](https://img.shields.io/badge/upstream-bemora%203.6.0-8b5cf6?style=for-the-badge)](https://github.com/Demon-radio/Bemora.lol)
 
 <div style="background:#fff3cd;padding:16px;border-radius:8px;margin:16px 0;border:1px solid #ffc107;">
@@ -16,7 +16,7 @@
 <li>This is an <strong>alpha release</strong> — not for mission‑critical use yet!</li>
 <li>Currently maintained by a single person (see "Contributing" if you want to help!)</li>
 <li>We're working on a third‑party security audit — stay tuned!</li>
-<li>444 unit tests + a live integration suite hit real free endpoints; core reliability modules (circuit breaker, retry, rate limiting, registry) are at ~90–100% line coverage. Provider wrapper modules (the 100+ thin API clients) are covered mainly by integration tests, not unit tests — see <a href="CHANGELOG.md">CHANGELOG.md</a> for the honest breakdown.</li>
+<li>456 unit tests + a live integration suite hit real free endpoints; core reliability modules (circuit breaker, retry, rate limiting, registry) are at ~90–100% line coverage. Provider wrapper modules (the 100+ thin API clients) are covered mainly by integration tests, not unit tests — see <a href="CHANGELOG.md">CHANGELOG.md</a> for the honest breakdown.</li>
 </ul>
 </div>
 
