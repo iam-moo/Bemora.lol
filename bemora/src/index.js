@@ -1003,7 +1003,7 @@ export class Bemora {
   _buildBaseball() { return { mlbTeams: this._wrap('mlb', () => baseball.getMLBTeams()), mlbSchedule: this._wrap('mlb', (p) => baseball.getMLBSchedule(p)) }; }
   _buildHockey() { return { nhlTeams: this._wrap('nhl', () => hockey.getNHLTeams()), nhlPlayer: this._wrap('nhl', (p) => hockey.getNHLPlayer(p)) }; }
   _buildFinance() { return { stockQuote: this._wrap('yahoo', (p) => finance.getStockQuote(p)), cryptoPrice: this._wrap('coingecko', (p) => finance.getCryptoPrice(p)) }; }
-  _buildLiterature() { return { randomQuote: this._wrap('quotable', () => literature.getRandomQuote()), searchQuotes: this._wrap('quotable', (p) => literature.searchQuotes(p)) }; }
+  _buildLiterature() { return { randomQuote: this._wrap('dummyjson', () => literature.getRandomQuote()), searchQuotes: this._wrap('dummyjson', (p) => literature.searchQuotes(p)) }; }
   _buildWildlife() { return { randomFact: this._wrap('some-random-api', () => wildlife.getRandomAnimalFact()) }; }
   _buildPolitics() { return { presidents: this._wrap('usa', () => politics.getPresidents()) }; }
   _buildLanguage() { return { detect: this._wrap('libretranslate', (p) => language.detectLanguage(p)), translate: this._wrap('libretranslate', (p) => language.translateText(p)) }; }
