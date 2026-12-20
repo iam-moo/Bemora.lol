@@ -4,8 +4,7 @@ import * as cache from '../core/cache.js';
 
 const http = httpClient();
 const BASE = 'https://api.jikan.moe/v4';
-const QUOTE_BASE = 'https://api.animechan.io/v1';
-const QUOTE_FALLBACK = 'https://yurippe.vercel.app/api/quotes';
+const QUOTE_BASE = 'https://yurippe.vercel.app/api/quotes';
 
 /**
  * Search anime (Jikan/MyAnimeList — Free, no key)
@@ -283,31 +282,27 @@ export async function getNews({ id }) {
  * @param {{ anime?: string }} params
  */
 export async function getQuote({ anime } = {}) {
+  const cacheKey = `anime:quote:${anime || 'random'}`;
+  const cached = cache.get(cacheKey);
+  if (cached) return { ...cached, _cached: true };
+
   try {
-    const url = anime ? `${QUOTE_BASE}/quotes/random?anime=${encodeURIComponent(anime)}` : `${QUOTE_BASE}/quotes/random`;
-    const { data } = await http.get(url);
-    const q = data?.data || data;
-    return {
-      source: 'animechan',
-      quote: q.content || q.quote,
-      character: q.character?.name || q.character,
-      anime: q.anime?.name || q.show,
+    const params = anime ? { show: anime } : {};
+    const { data } = await http.get(QUOTE_BASE, { params });
+    const list = Array.isArray(data) ? data : [];
+    if (list.length === 0) throw new Error('No quotes found');
+    const q = list[Math.floor(Math.random() * list.length)];
+    const result = {
+      source: 'yurippe',
+      quote: q.quote,
+      character: q.character,
+      anime: q.show,
+      _cached: false,
     };
+    cache.set(cacheKey, result, 3600);
+    return result;
   } catch (err) {
-    const params = anime ? { title: anime } : {};
-    try {
-      const { data } = await http.get(QUOTE_FALLBACK, { params });
-      const q = Array.isArray(data) ? data[Math.floor(Math.random() * data.length)] : data;
-      if (!q) throw new Error('No quotes found');
-      return {
-        source: 'yurippe',
-        quote: q.quote,
-        character: q.character,
-        anime: q.show,
-      };
-    } catch (fallbackErr) {
-      throw wrapProviderError(fallbackErr, 'anime');
-    }
+    throw wrapProviderError(err, 'anime');
   }
 }
 
@@ -317,7 +312,7 @@ export async function getQuote({ anime } = {}) {
  */
 export async function getQuotesByCharacter({ character }) {
   try {
-    const { data } = await http.get(QUOTE_FALLBACK, { params: { character } });
+    const { data } = await http.get(QUOTE_BASE, { params: { character } });
     return {
       count: Array.isArray(data) ? data.length : 0,
       quotes: (Array.isArray(data) ? data : []).slice(0, 20).map((q) => ({
